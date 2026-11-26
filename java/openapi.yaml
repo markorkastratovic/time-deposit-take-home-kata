@@ -1,0 +1,99 @@
+openapi: 3.1.0
+info:
+  description: |-
+    Retrieve all time deposits with their withdrawals, and apply one month of interest to all balances.
+
+    Monthly interest by plan type: basic 1% per year, student 3% per year (no interest after 1 year), premium 5% per year (interest starts after 45 days). No plan earns interest in the first 30 days.
+  title: XA Bank Time Deposit API
+  version: "1.0"
+servers:
+- description: Current host
+  url: /
+paths:
+  /api/time-deposits:
+    get:
+      description: "Returns all time deposits ordered by id, each with its withdrawals\
+        \ ordered by id. A deposit without withdrawals has an empty list."
+      operationId: getAllTimeDeposits
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimeDeposit"
+          description: All time deposits
+      summary: Retrieve all time deposits
+      tags:
+      - Time deposits
+  /api/time-deposits/update-balances:
+    post:
+      description: "Adds one month of interest to the balance of every time deposit,\
+        \ based on its plan type and days. Not idempotent: every call applies interest\
+        \ again. Concurrent calls are serialized, so no update is lost. No request\
+        \ body."
+      operationId: updateAllBalances
+      responses:
+        "204":
+          description: Balances updated
+      summary: Apply one month of interest to all time deposits
+      tags:
+      - Time deposits
+components:
+  schemas:
+    TimeDeposit:
+      type: object
+      description: A time deposit with its withdrawals
+      properties:
+        balance:
+          type: number
+          description: "Current balance, 2 decimals"
+          example: 20083.33
+        days:
+          type: integer
+          format: int32
+          description: Age of the deposit in days
+          example: 46
+        id:
+          type: integer
+          format: int32
+          description: Time deposit id
+          example: 6
+        planType:
+          type: string
+          description: "Plan type: basic, student or premium"
+          example: premium
+        withdrawals:
+          type: array
+          description: Withdrawals ordered by id; empty if there are none
+          items:
+            $ref: "#/components/schemas/Withdrawal"
+      required:
+      - balance
+      - days
+      - id
+      - planType
+      - withdrawals
+    Withdrawal:
+      type: object
+      description: A withdrawal from the time deposit it is nested in
+      properties:
+        amount:
+          type: number
+          description: "Withdrawn amount, 2 decimals"
+          example: 500.0
+        date:
+          type: string
+          format: date
+          description: Withdrawal date
+          example: 2026-09-20
+        id:
+          type: integer
+          format: int32
+          description: Withdrawal id
+          example: 3
+      required:
+      - amount
+      - date
+      - id

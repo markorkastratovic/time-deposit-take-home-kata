@@ -14,3 +14,11 @@ spring:
     url: ${DB_JDBC_URL:jdbc:postgresql://localhost:5432/time_deposits}
     user: ${DB_USERNAME:time_deposits}
     password: ${DB_PASSWORD:time_deposits}
+
+# OpenAPI: contract at /v3/api-docs(.yaml), Swagger UI at /swagger-ui.html.
+# Sorted output keeps the generated contract deterministic (compared against openapi.yaml in OpenApiContractTest).
+springdoc:
+  writer-with-order-by-keys: true
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
