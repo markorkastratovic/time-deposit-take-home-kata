@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: time-deposit-kata
+
+  # Defaults for a local Postgres. With spring-boot-docker-compose on `mvn spring-boot:run`,
+  # these are replaced by the connection details of the container started from compose.yaml.
+  r2dbc:
+    url: ${DB_R2DBC_URL:r2dbc:postgresql://localhost:5432/time_deposits}
+    username: ${DB_USERNAME:time_deposits}
+    password: ${DB_PASSWORD:time_deposits}
+
+  # Flyway runs over JDBC (it has no R2DBC support); only used for migrations at startup.
+  flyway:
+    url: ${DB_JDBC_URL:jdbc:postgresql://localhost:5432/time_deposits}
+    user: ${DB_USERNAME:time_deposits}
+    password: ${DB_PASSWORD:time_deposits}

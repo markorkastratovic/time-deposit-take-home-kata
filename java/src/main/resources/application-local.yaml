@@ -1,0 +1,5 @@
+# Local development profile (active by default on `mvn spring-boot:run`, see spring-boot-maven-plugin in pom.xml).
+spring:
+  flyway:
+    # Adds the local-only seed data on top of the schema migrations.
+    locations: classpath:db/migration,classpath:db/seed
